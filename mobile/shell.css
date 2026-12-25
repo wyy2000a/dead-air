@@ -1,0 +1,72 @@
+/* Keep the desktop title layout intact. All touch-specific sizes are in CSS pixels. */
+.h5-toolbar {
+  position:absolute;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));
+  display:flex;gap:8px;font-size:clamp(16px,2.4vh,25px)
+}
+.h5-toolbar button, .h5-options button, #orient button {
+  min-height:42px;display:inline-flex;align-items:center;justify-content:center;
+  gap:.55em;padding:6px .8em;line-height:1.1;border:2px solid #62596e;
+  background:#13121fee;color:#fff1d6;box-shadow:0 3px #0a0913;white-space:nowrap
+}
+.h5-toolbar button:hover,.h5-options button:hover,#orient button:hover {background:#29273a;border-color:var(--ac)}
+.h5-toolbar .h5-fs {padding:8px;min-width:42px}
+.h5-toolbar svg,.h5-options svg,#orient button svg {height:1.16em;width:1.16em;display:block;color:var(--ac)}
+.h5-options {display:flex;gap:6px;margin-top:5px}
+.modal .w1 .h5-options button {display:flex;align-items:center;justify-content:center;flex:1;margin:0}
+.touch, .touch body {-webkit-touch-callout:none;-webkit-user-select:none;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+.touch body {-webkit-tap-highlight-color:transparent}
+.touch button {touch-action:manipulation;user-select:none}
+.touch #gl {touch-action:none}
+.touch #gl-lost {z-index:10000;background:#0b0a12}
+.touch #gl-lost .w1 button {background:#ffb43c;color:#0b0a12;text-align:center;margin-top:16px}
+.touch #boot {--p:clamp(1.5px,.45vh,3px);padding:10px}
+.touch #boot .bt {font-size:clamp(36px,min(10vw,14vh),74px)}
+.touch #boot .bs {font-size:clamp(14px,4vh,26px);color:#ff6243}
+.touch #boot .bar {width:min(460px,73vw);margin:3.5vh 0 1vh}
+.touch #bootmsg {font-size:clamp(14px,4vh,21px);color:#c2bcd0;text-align:center;overflow-wrap:anywhere}
+.touch .h5-toolbar {font-size:clamp(15px,4.4vh,21px)}
+.touch #ui {
+  --left-safe:max(0px,env(safe-area-inset-left));
+  --title-w:clamp(260px,min(44vw,85vh),510px);
+  --title-g:clamp(12px,2.7vw,36px)
+}
+.touch .tbg {width:calc(var(--title-w) + var(--left-safe) + 2 * var(--title-g));background-color:#110c1c66;border-right:2px solid #d73728}
+.touch .title {
+  --p:clamp(1px,.33vh,2px);--f:clamp(14px,3.65vh,22px);
+  top:calc((100% + env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 2);
+  left:calc(var(--left-safe) + var(--title-g));width:var(--title-w);font-size:var(--f);
+  max-height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;padding:3px
+}
+.touch .tfreq {font-size:clamp(11px,3vh,16px);height:1.6em;margin-bottom:1.4vh;line-height:1.25}
+.touch .title h1 {font-size:min(9.4vw,16.5vh,103px);letter-spacing:.015em;white-space:nowrap;line-height:1.07}
+.touch:lang(en) .title h1 {font-size:min(8.85vw,17.2vh,102px)}
+.touch .title h2 {font-size:clamp(14px,4.4vh,25px);letter-spacing:.33em;line-height:1.2;color:#ff6248}
+.touch .title .tag {margin:2vh 0 3vh;max-width:none;font-size:clamp(13px,3.5vh,21px);line-height:1.26;color:#e2dce9}
+.touch .title .menu {display:grid;grid-template-columns:1fr 1fr;gap:clamp(5px,1.6vh,12px)}
+.touch .title .menu button {
+  display:flex;align-items:center;justify-content:flex-start;gap:.55em;width:100%;min-width:0;
+  padding:4px clamp(10px,2vw,22px);height:clamp(40px,11.5vh,64px);font-size:clamp(15px,min(2.38vw,4.4vh),24px);
+  white-space:nowrap;line-height:1;border-width:2px;box-shadow:0 2px #0b0a12
+}
+.touch .title .menu svg {width:1.04em;height:1.04em;flex-shrink:0;color:#ffb44c}
+.touch .title .menu button:first-child svg {color:#160e10}
+.touch .title .menu em {color:#ffbe60;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.touch .title .menu button:active {filter:brightness(1.28)}
+.touch .ver {
+  right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
+  background:#0b0a12cc;color:#e6dfcc;padding:3px 8px;font-size:clamp(12px,3.3vh,18px)
+}
+@media(max-height:355px){.touch .title .tag{margin:1.4vh 0 2vh}.touch .title .menu button{height:38px}}
+@media(max-height:322px),(max-width:615px){.touch .title .tag,.touch .tfreq,.touch .ver{display:none}.touch .title h2{margin-bottom:3vh}}
+@media(max-height:255px){.touch .title h2{display:none}.touch .title h1{margin-bottom:2vh}}
+.touch .h5-help dl>div {display:grid;grid-template-columns:5.2em 1fr;gap:7px;margin-bottom:8px;line-height:1.32}
+.touch .h5-help dt {color:#ffc66c}
+#orient {
+  position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  background:repeating-linear-gradient(0deg,#0d0c18 0 2px,#100f1d 2px 4px);text-align:center;
+  font:18px/1.45 FusionPixel,system-ui,sans-serif;padding:26px;touch-action:none
+}
+#orient .rotate-art {width:100px;height:100px;margin-bottom:26px;color:#ffb43c}
+#orient strong {font-size:clamp(24px,7vw,36px);font-weight:400;color:#fff2da}
+#orient p {font-size:16px;color:#beb8ce;margin:10px auto 28px}

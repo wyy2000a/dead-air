@@ -1,0 +1,85 @@
+/* Touch controls sit over live gameplay only. Modal screens keep native scrolling. */
+html.touch.mc-live :is(body,#ui,#gl),html.touch .cp.touch-use { touch-action:none }
+html.touch body.aim { cursor:default }
+html.touch:not(.mc-aiming) #ui .cross { display:none!important }
+html.touch.mc-aiming #ui .cross { width:24px;display:block!important }
+html.touch #mobile-controls {
+  position:fixed;inset:0;z-index:5;pointer-events:none;contain:layout;
+  --mc-l:env(safe-area-inset-left,0px); --mc-r:env(safe-area-inset-right,0px);
+  --mc-t:env(safe-area-inset-top,0px); --mc-b:env(safe-area-inset-bottom,0px);
+  --mc-h:clamp(91px,min(28vh,14vw),124px);
+  --mc-a:clamp(50px,min(15vh,7.7vw),66px);
+  --mc-cut:polygon(0 9px,4px 9px,4px 4px,9px 4px,9px 0,calc(100% - 9px) 0,calc(100% - 9px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 9px,100% 9px,100% calc(100% - 9px),calc(100% - 4px) calc(100% - 9px),calc(100% - 4px) calc(100% - 4px),calc(100% - 9px) calc(100% - 4px),calc(100% - 9px) 100%,9px 100%,9px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 9px),0 calc(100% - 9px));
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+html.touch #mobile-controls[hidden],
+#mobile-controls[data-scene=play] :is([data-pad=start],[data-pad=use]),
+#mobile-controls[data-scene=camp] :is([data-pad=bag],[data-pad=auto]) {display:none!important}
+@media(orientation:portrait) {html.touch #mobile-controls {display:none!important}}
+#mobile-controls .mc-tools {
+  position:absolute;display:flex;gap:7px;right:calc(8px + var(--mc-r));top:calc(8px + var(--mc-t));
+}
+#mobile-controls .mc-actions {
+  position:absolute;right:calc(17px + var(--mc-r));bottom:calc(18px + var(--mc-b));
+}
+#mobile-controls button {
+  --mc-ink:#f5edda;--mc-edge:#9c9283;--mc-bg:#292837;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--mc-ink);background:var(--mc-edge);border:none;box-shadow:none;
+  opacity:.86;clip-path:var(--mc-cut);pointer-events:auto;touch-action:none;
+  margin:0;padding:0;transform:none;line-height:1;font-family:inherit;font-size:clamp(12px,3.25vh,15px);
+  text-align:center;text-shadow:0 2px #090711;cursor:pointer;
+}
+#mobile-controls button::before,#mobile-controls button::after {
+  content:"";position:absolute;inset:2px;clip-path:var(--mc-cut);
+  background:var(--mc-bg);z-index:-1;box-shadow:inset 0 -5px #100e1d96,inset 0 3px #fff3;
+}
+#mobile-controls button::after {inset:4px 5px auto;height:2px;background:currentColor;opacity:.24;box-shadow:none}
+#mobile-controls .mc-tools button {position:relative;width:42px;height:42px}
+#mobile-controls .mc-tools span {display:none}
+#mobile-controls .mc-actions button {position:absolute;width:var(--mc-a);height:var(--mc-a);bottom:0;right:0}
+#mobile-controls svg,.touch .mc-camera svg {width:22px;height:22px;fill:currentColor;filter:drop-shadow(0 2px #100e1d);pointer-events:none}
+#mobile-controls button.mc-pressed {filter:brightness(1.32);transform:translateY(2px);opacity:1}
+#mobile-controls [data-pad=start],#mobile-controls .mc-actions :is([data-pad=dash],[data-pad=use]) {
+  --mc-ink:#ffd887;--mc-edge:#ffb43c;--mc-bg:#4f3524;opacity:.96;
+}
+#mobile-controls .mc-actions [data-pad=dash] {
+  width:calc(var(--mc-a) + 10px);height:calc(var(--mc-a) + 10px);
+}
+#mobile-controls [data-pad=dash] svg {width:27px;height:27px}
+#mobile-controls .mc-actions [data-pad=ult] {bottom:calc(var(--mc-a) + 17px);right:2px}
+#mobile-controls .mc-actions :is([data-pad=auto],[data-pad=use]) {right:calc(var(--mc-a) + 18px);bottom:7px}
+#mobile-controls .mc-actions [data-pad=auto][aria-pressed=true] {--mc-ink:#94f7d1;--mc-edge:#68c6a1;--mc-bg:#1d3939}
+#mobile-controls .mc-actions [data-pad=ult].mc-ready {--mc-ink:#fff2d2;--mc-bg:#a73527;--mc-edge:#ffbe56;opacity:1}
+#mobile-controls .mc-actions :is([aria-disabled=true],.mc-empty) {
+  --mc-ink:#bbb6c6;--mc-edge:#827d90;--mc-bg:#252232;opacity:.61;
+}
+#mobile-controls .mc-pips,#mobile-controls .mc-charge {width:58%;display:flex;height:4px;gap:3px;background:#151320}
+#mobile-controls .mc-pips {background:transparent}
+#mobile-controls .mc-pips i {flex:1;background:#151320}
+#mobile-controls .mc-pips .on,#mobile-controls .mc-charge i {display:block;background:#ffb43c}
+#mobile-controls .mc-stick {
+  --mc-oct:polygon(0 35%,5% 35%,5% 24%,11% 24%,11% 17%,17% 17%,17% 11%,24% 11%,24% 5%,35% 5%,35% 0,65% 0,65% 5%,76% 5%,76% 11%,83% 11%,83% 17%,89% 17%,89% 24%,95% 24%,95% 35%,100% 35%,100% 65%,95% 65%,95% 76%,89% 76%,89% 83%,83% 83%,83% 89%,76% 89%,76% 95%,65% 95%,65% 100%,35% 100%,35% 95%,24% 95%,24% 89%,17% 89%,17% 83%,11% 83%,11% 76%,5% 76%,5% 65%,0 65%);
+  position:absolute;left:calc(19px + var(--mc-l));bottom:calc(21px + var(--mc-b));
+  width:var(--mc-h);height:var(--mc-h);opacity:.6;color:#ded6cb;
+}
+#mobile-controls .mc-stick.mc-active {color:#ffbd50;opacity:.87}
+#mobile-controls .mc-stick :is(.mc-ring,.mc-hat),#mobile-controls .mc-stick :is(.mc-ring,.mc-hat)::before {
+  position:absolute;inset:0;clip-path:var(--mc-oct);background:currentColor;
+}
+#mobile-controls .mc-stick :is(.mc-ring,.mc-hat)::before {content:"";inset:2px;background:#1a1926}
+#mobile-controls .mc-stick .mc-hat {inset:30%;background:currentColor}
+#mobile-controls .mc-stick .mc-hat::before {background:#5c5869;box-shadow:inset 0 5px #fff4,inset 0 -6px #0005;inset:3px}
+#mobile-controls .mc-stick.mc-active .mc-hat::before {background:#dc8130}
+#mobile-controls .mc-stick i {
+  position:absolute;top:10%;left:43%;width:14%;height:8%;background:currentColor;transform-origin:50% 500%;
+  clip-path:polygon(0 100%,0 65%,20% 65%,20% 33%,40% 33%,40% 0,60% 0,60% 33%,80% 33%,80% 65%,100% 65%,100% 100%);
+}
+#mobile-controls .mc-stick i:nth-child(2) {transform:rotate(90deg)}
+#mobile-controls .mc-stick i:nth-child(3) {transform:rotate(180deg)}
+#mobile-controls .mc-stick i:nth-child(4) {transform:rotate(270deg)}
+.touch .mc-camera {display:flex;gap:6px}
+.touch .panel .mc-camera button {display:flex;align-items:center;justify-content:center;gap:8px;flex:1}
+.touch .panel .mc-camera svg {width:16px;height:16px}
+.touch .mc-camera [data-pad=right] svg {transform:scaleX(-1)}
+
